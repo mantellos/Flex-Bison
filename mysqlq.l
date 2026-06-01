@@ -1,13 +1,4 @@
 %{
-/*
- * mysqlq.l - Flex Lexer για τη γλώσσα mySQLq
- *
- * Compile:
- *   flex mysqlq.l
- *   bison -d mysqlq.y
- *   gcc lex.yy.c mysqlq.tab.c -o myParser -lfl
- */
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -20,14 +11,13 @@
 %}
 
 /* ─── Επιλογές ──────────────────────────────────────────────────── */
-/* δεν χρειαζόμαστε yywrap() */
 %option noyywrap 
 
 %option yylineno      
  /* αυτόματη καταμέτρηση γραμμών */
 %option nounput        
 /* αποφυγή compiler warnings */
-/*%option noinput*/
+
 
 
 /* ─── Ορισμοί (ονοματισμένα patterns) ───────────────────────────── */
@@ -127,9 +117,7 @@ WS          [ \t\r]+
             }
 
  /* ═══════════════════════════════════════════════════════════════
-  * ΑΝΑΓΝΩΡΙΣΤΙΚΑ
-  * (μετά τα keywords για να μην τα "κλέψουν")
-  * ═══════════════════════════════════════════════════════════════ */
+  * ΑΝΑΓΝΩΡΙΣΤΙΚΑ*/
 
 {IDENTIFIER} {
                 yylval.sval = strdup(yytext);
@@ -178,26 +166,3 @@ WS          [ \t\r]+
 
 %%
 
-/*
- * ─── Σημείωση για integration με Bison ─────────────────────────────────────
- *
- * Στο αρχείο mysqlq.tab.h (από το bison -d mysqlq.y) πρέπει να υπάρχουν
- * τα παρακάτω tokens ορισμένα με %token:
- *
- *   %token SELECT FROM WHERE LIMIT GROUP ORDER BY IN AND OR NOT
- *   %token CREATE TABLE INT_TYPE FLOAT_TYPE VARCHAR
- *   %token JOIN ON AS
- *   %token IDENTIFIER STRING_LIT
- *   %token <ival> INT_LIT
- *   %token <dval> FLOAT_LIT
- *   %token NEQ GEQ LEQ GT LT EQ
- *   %token LPAREN RPAREN COMMA SEMI STAR DOT
- *
- * Και το %union:
- *   %union {
- *       int    ival;
- *       double dval;
- *       char  *sval;
- *   }
- * ──────────────────────────────────────────────────────────────────────────
- */

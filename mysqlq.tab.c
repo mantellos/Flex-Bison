@@ -184,19 +184,21 @@ enum yysymbol_kind_t
   YYSYMBOL_from_clause = 49,               /* from_clause  */
   YYSYMBOL_join_clauses = 50,              /* join_clauses  */
   YYSYMBOL_join_clause = 51,               /* join_clause  */
-  YYSYMBOL_join_col = 52,                  /* join_col  */
-  YYSYMBOL_opt_where = 53,                 /* opt_where  */
-  YYSYMBOL_condition = 54,                 /* condition  */
-  YYSYMBOL_expr = 55,                      /* expr  */
-  YYSYMBOL_col_ref = 56,                   /* col_ref  */
-  YYSYMBOL_cmp_op = 57,                    /* cmp_op  */
-  YYSYMBOL_literal = 58,                   /* literal  */
-  YYSYMBOL_lit_list = 59,                  /* lit_list  */
-  YYSYMBOL_opt_group_by = 60,              /* opt_group_by  */
-  YYSYMBOL_opt_order_by = 61,              /* opt_order_by  */
-  YYSYMBOL_col_name_list = 62,             /* col_name_list  */
-  YYSYMBOL_col_name_item = 63,             /* col_name_item  */
-  YYSYMBOL_opt_limit = 64                  /* opt_limit  */
+  YYSYMBOL_join_table_decl = 52,           /* join_table_decl  */
+  YYSYMBOL_join_table_decl_alias = 53,     /* join_table_decl_alias  */
+  YYSYMBOL_join_col = 54,                  /* join_col  */
+  YYSYMBOL_opt_where = 55,                 /* opt_where  */
+  YYSYMBOL_condition = 56,                 /* condition  */
+  YYSYMBOL_expr = 57,                      /* expr  */
+  YYSYMBOL_col_ref = 58,                   /* col_ref  */
+  YYSYMBOL_cmp_op = 59,                    /* cmp_op  */
+  YYSYMBOL_literal = 60,                   /* literal  */
+  YYSYMBOL_lit_list = 61,                  /* lit_list  */
+  YYSYMBOL_opt_group_by = 62,              /* opt_group_by  */
+  YYSYMBOL_opt_order_by = 63,              /* opt_order_by  */
+  YYSYMBOL_col_name_list = 64,             /* col_name_list  */
+  YYSYMBOL_col_name_item = 65,             /* col_name_item  */
+  YYSYMBOL_opt_limit = 66                  /* opt_limit  */
 };
 typedef enum yysymbol_kind_t yysymbol_kind_t;
 
@@ -524,16 +526,16 @@ union yyalloc
 /* YYFINAL -- State number of the termination state.  */
 #define YYFINAL  14
 /* YYLAST -- Last index in YYTABLE.  */
-#define YYLAST   92
+#define YYLAST   109
 
 /* YYNTOKENS -- Number of terminals.  */
 #define YYNTOKENS  38
 /* YYNNTS -- Number of nonterminals.  */
-#define YYNNTS  27
+#define YYNNTS  29
 /* YYNRULES -- Number of rules.  */
-#define YYNRULES  59
+#define YYNRULES  61
 /* YYNSTATES -- Number of states.  */
-#define YYNSTATES  115
+#define YYNSTATES  117
 
 /* YYMAXUTOK -- Last valid token kind.  */
 #define YYMAXUTOK   292
@@ -587,11 +589,12 @@ static const yytype_int8 yytranslate[] =
 static const yytype_int16 yyrline[] =
 {
        0,    72,    72,    76,    77,    81,    82,    90,   106,   107,
-     111,   113,   115,   136,   155,   156,   161,   162,   166,   172,
-     197,   214,   235,   236,   240,   256,   276,   300,   301,   305,
-     306,   307,   308,   309,   313,   318,   319,   323,   335,   357,
-     357,   357,   357,   357,   357,   361,   362,   363,   367,   368,
-     374,   375,   381,   382,   387,   388,   392,   403,   427,   428
+     111,   113,   115,   135,   154,   155,   160,   161,   165,   169,
+     179,   196,   217,   218,   222,   223,   227,   246,   266,   297,
+     298,   302,   303,   304,   305,   306,   310,   315,   316,   320,
+     332,   354,   354,   354,   354,   354,   354,   358,   359,   360,
+     364,   365,   371,   372,   378,   379,   384,   385,   389,   400,
+     424,   425
 };
 #endif
 
@@ -615,9 +618,10 @@ static const char *const yytname[] =
   "FLOAT_LIT", "$accept", "program", "statement_list", "statement",
   "create_stmt", "col_def_list", "col_def", "select_stmt", "select_cols",
   "qualified_col_list", "qualified_col", "from_clause", "join_clauses",
-  "join_clause", "join_col", "opt_where", "condition", "expr", "col_ref",
-  "cmp_op", "literal", "lit_list", "opt_group_by", "opt_order_by",
-  "col_name_list", "col_name_item", "opt_limit", YY_NULLPTR
+  "join_clause", "join_table_decl", "join_table_decl_alias", "join_col",
+  "opt_where", "condition", "expr", "col_ref", "cmp_op", "literal",
+  "lit_list", "opt_group_by", "opt_order_by", "col_name_list",
+  "col_name_item", "opt_limit", YY_NULLPTR
 };
 
 static const char *
@@ -627,7 +631,7 @@ yysymbol_name (yysymbol_kind_t yysymbol)
 }
 #endif
 
-#define YYPACT_NINF (-89)
+#define YYPACT_NINF (-67)
 
 #define yypact_value_is_default(Yyn) \
   ((Yyn) == YYPACT_NINF)
@@ -641,18 +645,18 @@ yysymbol_name (yysymbol_kind_t yysymbol)
    STATE-NUM.  */
 static const yytype_int8 yypact[] =
 {
-       7,     3,     0,    24,     7,   -89,   -89,   -89,   -89,   -24,
-      32,    19,   -89,    17,   -89,   -89,    20,    21,   -89,    22,
-      25,   -89,    31,    -1,   -89,    26,    27,   -12,    28,   -89,
-      43,    -5,     9,   -89,   -89,   -12,   -12,    30,    29,   -89,
-       4,    23,    48,    50,   -89,   -89,    36,    34,    26,   -89,
-      -6,    33,   -12,   -12,    38,    49,   -89,   -89,   -89,   -89,
-     -89,   -89,    -3,    35,    37,    39,    59,    64,    40,   -89,
-     -89,   -89,   -89,   -89,    61,    -3,    46,   -89,   -89,   -89,
-     -89,    42,    51,    57,    47,    52,   -89,    39,    45,    53,
-      54,   -89,    16,    -3,    55,    35,    35,    56,    39,    52,
-     -89,   -89,   -89,   -89,    -3,    18,   -89,   -89,    58,   -89,
-     -89,   -89,   -89,    35,   -89
+       6,   -18,    -2,     7,     6,   -67,   -67,   -67,   -67,   -14,
+      22,    17,   -67,    14,   -67,   -67,    15,    18,   -67,    19,
+      23,   -67,    33,     3,   -67,    21,    24,   -11,    25,   -67,
+      43,    -6,     9,   -67,   -67,   -11,   -11,    27,    29,   -67,
+       5,    35,    37,    41,    53,    55,   -67,   -67,    36,    34,
+      21,   -67,    -8,    32,   -11,   -11,    39,    58,   -67,   -67,
+     -67,   -67,   -67,   -67,     0,    38,    40,    40,    42,    60,
+      64,    44,   -67,   -67,   -67,   -67,   -67,    62,     0,    47,
+     -67,   -67,   -67,   -67,   -67,    45,    50,    52,    48,    54,
+     -67,    42,    46,    56,    57,   -67,    13,     0,    49,    40,
+      40,    51,    42,    54,   -67,   -67,   -67,   -67,     0,    16,
+     -67,   -67,   -67,   -67,   -67,   -67,   -67
 };
 
 /* YYDEFACT[STATE-NUM] -- Default reduction number in state STATE-NUM.
@@ -662,32 +666,32 @@ static const yytype_int8 yydefact[] =
 {
        0,     0,     0,     0,     2,     3,     5,     6,    14,    18,
        0,    15,    16,     0,     1,     4,     0,     0,    22,     0,
-       0,    19,    20,    27,    17,     0,     0,     0,     0,    23,
-      50,     0,     0,     8,    21,     0,     0,    37,    28,    29,
-       0,     0,     0,    52,    10,    11,     0,     0,     0,    32,
-       0,     0,     0,     0,     0,     0,    40,    43,    44,    41,
-      42,    39,     0,     0,     0,     0,     0,    58,     0,     7,
-       9,    33,    38,    30,    31,     0,     0,    47,    45,    46,
-      34,     0,     0,     0,    56,    51,    54,     0,     0,     0,
-       0,    48,     0,     0,     0,     0,     0,     0,     0,    53,
-      59,    13,    12,    35,     0,     0,    26,    24,     0,    57,
-      55,    49,    36,     0,    25
+       0,    19,    20,    29,    17,     0,     0,     0,     0,    23,
+      52,     0,     0,     8,    21,     0,     0,    39,    30,    31,
+       0,    26,     0,     0,     0,    54,    10,    11,     0,     0,
+       0,    34,     0,     0,     0,     0,     0,     0,    42,    45,
+      46,    43,    44,    41,     0,     0,     0,     0,     0,     0,
+      60,     0,     7,     9,    35,    40,    32,    33,     0,     0,
+      49,    47,    48,    36,    27,     0,     0,     0,    58,    53,
+      56,     0,     0,     0,     0,    50,     0,     0,     0,     0,
+       0,     0,     0,    55,    61,    13,    12,    37,     0,     0,
+      28,    24,    25,    59,    57,    51,    38
 };
 
 /* YYPGOTO[NTERM-NUM].  */
 static const yytype_int8 yypgoto[] =
 {
-     -89,   -89,   -89,    75,   -89,   -89,    44,   -89,   -89,   -89,
-      67,   -89,   -89,   -89,   -88,   -89,   -33,   -89,   -89,   -89,
-     -62,    -2,   -89,   -89,     1,   -11,   -89
+     -67,   -67,   -67,    67,   -67,   -67,    59,   -67,   -67,   -67,
+      69,   -67,   -67,   -67,   -67,   -67,   -66,   -67,   -30,   -67,
+     -67,   -67,   -64,    -7,   -67,   -67,     1,   -13,   -67
 };
 
 /* YYDEFGOTO[NTERM-NUM].  */
 static const yytype_int8 yydefgoto[] =
 {
        0,     3,     4,     5,     6,    32,    33,     7,    10,    11,
-      12,    18,    23,    29,    82,    30,    38,    39,    40,    62,
-      91,    92,    43,    67,    85,    86,    89
+      12,    18,    23,    29,    42,    43,    86,    30,    38,    39,
+      40,    64,    95,    96,    45,    70,    89,    90,    93
 };
 
 /* YYTABLE[YYPACT[STATE-NUM]] -- What to do in state STATE-NUM.  If
@@ -695,30 +699,32 @@ static const yytype_int8 yydefgoto[] =
    number is the opposite.  If YYTABLE_NINF, syntax error.  */
 static const yytype_int8 yytable[] =
 {
-      80,    35,    49,    50,    27,    52,    53,   107,   108,    16,
-       1,    44,    45,    46,    54,    13,    36,    55,    28,    73,
-      74,     2,    37,    71,    14,   114,    56,    57,    58,    59,
-      60,    61,    77,    78,    79,     8,    17,     9,    47,    48,
-      52,    53,   111,    63,    64,   103,   104,   112,   104,    19,
-      42,    20,    26,    25,    21,    22,     9,    65,    66,    76,
-      31,    34,    41,    51,    68,    69,    75,    72,    87,    81,
-      88,    83,    52,    84,    93,    94,    90,    96,    95,    15,
-      97,   100,    98,   102,   101,   113,    24,   110,    99,   106,
-     109,   105,    70
+      83,    87,    35,    54,    55,    51,    52,    14,    27,     1,
+      46,    47,    48,    13,     8,    56,     9,    36,    57,    16,
+       2,    74,    28,    37,    76,    77,    17,    58,    59,    60,
+      61,    62,    63,   111,   112,    80,    81,    82,    49,    50,
+      54,    55,   107,   108,   115,   116,   108,    19,    20,    21,
+      44,    25,    22,     9,    26,    31,    65,    66,    34,    41,
+      53,    67,    68,    69,    71,    72,    75,    78,    79,    91,
+      92,    15,    84,    54,    85,    97,    88,    99,    98,   100,
+      94,   101,   104,   110,   102,   113,   106,   105,    24,   114,
+     109,     0,   103,     0,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,     0,     0,     0,    73
 };
 
 static const yytype_int8 yycheck[] =
 {
-      62,    13,    35,    36,     5,    11,    12,    95,    96,    33,
-       3,    16,    17,    18,    10,    15,    28,    13,    19,    52,
-      53,    14,    34,    29,     0,   113,    22,    23,    24,    25,
-      26,    27,    35,    36,    37,    32,     4,    34,    29,    30,
-      11,    12,   104,    20,    21,    29,    30,    29,    30,    30,
-       7,    34,    21,    28,    34,    34,    34,     9,     8,    10,
-      34,    34,    34,    33,    28,    31,    28,    34,     9,    34,
-       6,    34,    11,    34,    28,    33,    36,    20,    27,     4,
-      33,    36,    30,    29,    31,    27,    19,    98,    87,    34,
-      34,    93,    48
+      64,    67,    13,    11,    12,    35,    36,     0,     5,     3,
+      16,    17,    18,    15,    32,    10,    34,    28,    13,    33,
+      14,    29,    19,    34,    54,    55,     4,    22,    23,    24,
+      25,    26,    27,    99,   100,    35,    36,    37,    29,    30,
+      11,    12,    29,    30,   108,    29,    30,    30,    34,    34,
+       7,    28,    34,    34,    21,    34,    21,    20,    34,    34,
+      33,    20,     9,     8,    28,    31,    34,    28,    10,     9,
+       6,     4,    34,    11,    34,    28,    34,    27,    33,    27,
+      36,    33,    36,    34,    30,    34,    29,    31,    19,   102,
+      97,    -1,    91,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    50
 };
 
 /* YYSTOS[STATE-NUM] -- The symbol kind of the accessing symbol of
@@ -728,15 +734,15 @@ static const yytype_int8 yystos[] =
        0,     3,    14,    39,    40,    41,    42,    45,    32,    34,
       46,    47,    48,    15,     0,    41,    33,     4,    49,    30,
       34,    34,    34,    50,    48,    28,    21,     5,    19,    51,
-      53,    34,    43,    44,    34,    13,    28,    34,    54,    55,
-      56,    34,     7,    60,    16,    17,    18,    29,    30,    54,
-      54,    33,    11,    12,    10,    13,    22,    23,    24,    25,
-      26,    27,    57,    20,    21,     9,     8,    61,    28,    31,
-      44,    29,    34,    54,    54,    28,    10,    35,    36,    37,
-      58,    34,    52,    34,    34,    62,    63,     9,     6,    64,
-      36,    58,    59,    28,    33,    27,    20,    33,    30,    62,
-      36,    31,    29,    29,    30,    59,    34,    52,    52,    34,
-      63,    58,    29,    27,    52
+      55,    34,    43,    44,    34,    13,    28,    34,    56,    57,
+      58,    34,    52,    53,     7,    62,    16,    17,    18,    29,
+      30,    56,    56,    33,    11,    12,    10,    13,    22,    23,
+      24,    25,    26,    27,    59,    21,    20,    20,     9,     8,
+      63,    28,    31,    44,    29,    34,    56,    56,    28,    10,
+      35,    36,    37,    60,    34,    34,    54,    54,    34,    64,
+      65,     9,     6,    66,    36,    60,    61,    28,    33,    27,
+      27,    33,    30,    64,    36,    31,    29,    29,    30,    61,
+      34,    54,    54,    34,    65,    60,    29
 };
 
 /* YYR1[RULE-NUM] -- Symbol kind of the left-hand side of rule RULE-NUM.  */
@@ -744,10 +750,11 @@ static const yytype_int8 yyr1[] =
 {
        0,    38,    39,    40,    40,    41,    41,    42,    43,    43,
       44,    44,    44,    45,    46,    46,    47,    47,    48,    48,
-      49,    49,    50,    50,    51,    51,    52,    53,    53,    54,
-      54,    54,    54,    54,    55,    55,    55,    56,    56,    57,
-      57,    57,    57,    57,    57,    58,    58,    58,    59,    59,
-      60,    60,    61,    61,    62,    62,    63,    63,    64,    64
+      49,    49,    50,    50,    51,    51,    52,    53,    54,    55,
+      55,    56,    56,    56,    56,    56,    57,    57,    57,    58,
+      58,    59,    59,    59,    59,    59,    59,    60,    60,    60,
+      61,    61,    62,    62,    63,    63,    64,    64,    65,    65,
+      66,    66
 };
 
 /* YYR2[RULE-NUM] -- Number of symbols on the right-hand side of rule RULE-NUM.  */
@@ -755,10 +762,11 @@ static const yytype_int8 yyr2[] =
 {
        0,     2,     1,     1,     2,     1,     1,     7,     1,     3,
        2,     2,     5,     9,     1,     1,     1,     3,     1,     3,
-       2,     4,     0,     2,     6,     8,     3,     0,     2,     1,
-       3,     3,     2,     3,     3,     5,     6,     1,     3,     1,
-       1,     1,     1,     1,     1,     1,     1,     1,     1,     3,
-       0,     3,     0,     3,     1,     3,     1,     3,     0,     2
+       2,     4,     0,     2,     6,     6,     1,     3,     3,     0,
+       2,     1,     3,     3,     2,     3,     3,     5,     6,     1,
+       3,     1,     1,     1,     1,     1,     1,     1,     1,     1,
+       1,     3,     0,     3,     0,     3,     1,     3,     1,     3,
+       0,     2
 };
 
 
@@ -1235,19 +1243,19 @@ yyreduce:
             commit_table((yyvsp[-4].sval));   /* καταχώρηση στον πίνακα συμβόλων */
             free((yyvsp[-4].sval));
         }
-#line 1239 "mysqlq.tab.c"
+#line 1247 "mysqlq.tab.c"
     break;
 
   case 10: /* col_def: IDENTIFIER INT_TYPE  */
 #line 112 "mysqlq.y"
         { add_column((yyvsp[-1].sval), TYPE_INT, 0); free((yyvsp[-1].sval)); }
-#line 1245 "mysqlq.tab.c"
+#line 1253 "mysqlq.tab.c"
     break;
 
   case 11: /* col_def: IDENTIFIER FLOAT_TYPE  */
 #line 114 "mysqlq.y"
         { add_column((yyvsp[-1].sval), TYPE_FLOAT, 0); free((yyvsp[-1].sval)); }
-#line 1251 "mysqlq.tab.c"
+#line 1259 "mysqlq.tab.c"
     break;
 
   case 12: /* col_def: IDENTIFIER VARCHAR LPAREN INT_LIT RPAREN  */
@@ -1263,56 +1271,39 @@ yyreduce:
             add_column((yyvsp[-4].sval), TYPE_VARCHAR, (yyvsp[-1].ival));
             free((yyvsp[-4].sval));
         }
-#line 1267 "mysqlq.tab.c"
+#line 1275 "mysqlq.tab.c"
     break;
 
   case 13: /* select_stmt: SELECT select_cols from_clause join_clauses opt_where opt_group_by opt_order_by opt_limit SEMI  */
-#line 144 "mysqlq.y"
+#line 143 "mysqlq.y"
         {
             /* Καθαρισμός κατάστασης μεταξύ εντολών */
             current_table = NULL;
             current_alias = NULL;
             join_count    = 0;
         }
-#line 1278 "mysqlq.tab.c"
+#line 1286 "mysqlq.tab.c"
     break;
 
   case 18: /* qualified_col: IDENTIFIER  */
-#line 167 "mysqlq.y"
+#line 166 "mysqlq.y"
         {
-            /* Ερώτημα 2d: ελέγξουμε μετά το FROM (lazy check μέσω symtab) */
-            /* Εδώ αποθηκεύουμε προσωρινά και ελέγχουμε αν χρειαστεί */
-            free((yyvsp[0].sval));
+            free((yyvsp[0].sval));  /* χωρίς έλεγχο εδώ */
         }
-#line 1288 "mysqlq.tab.c"
+#line 1294 "mysqlq.tab.c"
     break;
 
   case 19: /* qualified_col: IDENTIFIER DOT IDENTIFIER  */
-#line 173 "mysqlq.y"
+#line 170 "mysqlq.y"
         {
-            /* table.column ή alias.column */
-            char *tbl = resolve_table((yyvsp[-2].sval));
-            if (tbl == NULL) {
-                fprintf(stderr,
-                    "Σημασιολογικό σφάλμα γραμμής %d: "
-                    "Άγνωστο όνομα πίνακα/alias '%s'\n",
-                    yylineno, (yyvsp[-2].sval));
-                exit(1);
-            }
-            if (!column_exists(tbl, (yyvsp[0].sval))) {
-                fprintf(stderr,
-                    "Σημασιολογικό σφάλμα γραμμής %d: "
-                    "Η στήλη '%s' δεν υπάρχει στον πίνακα '%s'\n",
-                    yylineno, (yyvsp[0].sval), tbl);
-                exit(1);
-            }
+            /* ΔΕΝ ελέγχουμε εδώ - το FROM δεν έχει εκτελεστεί ακόμα */
             free((yyvsp[-2].sval)); free((yyvsp[0].sval));
         }
-#line 1312 "mysqlq.tab.c"
+#line 1303 "mysqlq.tab.c"
     break;
 
   case 20: /* from_clause: FROM IDENTIFIER  */
-#line 198 "mysqlq.y"
+#line 180 "mysqlq.y"
         {
             /* Ερώτημα 2b: πίνακας να υπάρχει */
             if (!table_exists((yyvsp[0].sval))) {
@@ -1329,11 +1320,11 @@ yyreduce:
             join_count = 1;
             free((yyvsp[0].sval));
         }
-#line 1333 "mysqlq.tab.c"
+#line 1324 "mysqlq.tab.c"
     break;
 
   case 21: /* from_clause: FROM IDENTIFIER AS IDENTIFIER  */
-#line 215 "mysqlq.y"
+#line 197 "mysqlq.y"
         {
             if (!table_exists((yyvsp[-2].sval))) {
                 fprintf(stderr,
@@ -1349,83 +1340,90 @@ yyreduce:
             join_count = 1;
             free((yyvsp[-2].sval)); free((yyvsp[0].sval));
         }
-#line 1353 "mysqlq.tab.c"
+#line 1344 "mysqlq.tab.c"
     break;
 
-  case 24: /* join_clause: JOIN IDENTIFIER ON join_col EQ join_col  */
-#line 241 "mysqlq.y"
+  case 26: /* join_table_decl: IDENTIFIER  */
+#line 228 "mysqlq.y"
         {
-            if (!table_exists((yyvsp[-4].sval))) {
+            if (!table_exists((yyvsp[0].sval))) {
                 fprintf(stderr,
                     "Σημασιολογικό σφάλμα γραμμής %d: "
                     "Ο πίνακας '%s' δεν έχει οριστεί με CREATE\n",
-                    yylineno, (yyvsp[-4].sval));
+                    yylineno, (yyvsp[0].sval));
                 exit(1);
             }
             if (join_count < MAX_JOINS) {
-                join_tables[join_count]  = strdup((yyvsp[-4].sval));
+                join_tables[join_count]  = strdup((yyvsp[0].sval));
                 join_aliases[join_count] = NULL;
                 join_count++;
             }
-            free((yyvsp[-4].sval));
+            free((yyvsp[0].sval));
         }
-#line 1373 "mysqlq.tab.c"
+#line 1364 "mysqlq.tab.c"
     break;
 
-  case 25: /* join_clause: JOIN IDENTIFIER AS IDENTIFIER ON join_col EQ join_col  */
-#line 257 "mysqlq.y"
+  case 27: /* join_table_decl_alias: IDENTIFIER AS IDENTIFIER  */
+#line 247 "mysqlq.y"
         {
-            if (!table_exists((yyvsp[-6].sval))) {
+            if (!table_exists((yyvsp[-2].sval))) {
                 fprintf(stderr,
                     "Σημασιολογικό σφάλμα γραμμής %d: "
                     "Ο πίνακας '%s' δεν έχει οριστεί με CREATE\n",
-                    yylineno, (yyvsp[-6].sval));
-                exit(1);
-            }
-            if (join_count < MAX_JOINS) {
-                join_tables[join_count]  = strdup((yyvsp[-6].sval));
-                join_aliases[join_count] = strdup((yyvsp[-4].sval));
-                join_count++;
-            }
-            free((yyvsp[-6].sval)); free((yyvsp[-4].sval));
-        }
-#line 1393 "mysqlq.tab.c"
-    break;
-
-  case 26: /* join_col: IDENTIFIER DOT IDENTIFIER  */
-#line 277 "mysqlq.y"
-        {
-            char *tbl = resolve_table((yyvsp[-2].sval));
-            if (tbl == NULL) {
-                fprintf(stderr,
-                    "Σημασιολογικό σφάλμα γραμμής %d: "
-                    "Άγνωστο όνομα πίνακα/alias '%s' στο JOIN\n",
                     yylineno, (yyvsp[-2].sval));
                 exit(1);
             }
+            if (join_count < MAX_JOINS) {
+                join_tables[join_count]  = strdup((yyvsp[-2].sval));
+                join_aliases[join_count] = strdup((yyvsp[0].sval));
+                join_count++;
+            }
+            free((yyvsp[-2].sval)); free((yyvsp[0].sval));
+        }
+#line 1384 "mysqlq.tab.c"
+    break;
+
+  case 28: /* join_col: IDENTIFIER DOT IDENTIFIER  */
+#line 267 "mysqlq.y"
+        {
+            char *tbl = NULL;
+            
+            /* Ψάξε πρώτα στα aliases */
+            for (int i = 0; i < join_count; i++) {
+                if (join_aliases[i] && strcmp(join_aliases[i], (yyvsp[-2].sval)) == 0) {
+                    tbl = join_tables[i];
+                    break;
+                }
+            }
+            
+            /* Αν δεν βρέθηκε alias, ψάξε σαν πραγματικό όνομα */
+            if (tbl == NULL && table_exists((yyvsp[-2].sval))) {
+                tbl = (yyvsp[-2].sval);
+            }
+            
+            if (tbl == NULL) {
+                
+                exit(1);
+            }
             if (!column_exists(tbl, (yyvsp[0].sval))) {
-                fprintf(stderr,
-                    "Σημασιολογικό σφάλμα γραμμής %d: "
-                    "Η στήλη '%s' δεν υπάρχει στον πίνακα '%s'\n",
-                    yylineno, (yyvsp[0].sval), tbl);
                 exit(1);
             }
             free((yyvsp[-2].sval)); free((yyvsp[0].sval));
         }
-#line 1416 "mysqlq.tab.c"
+#line 1414 "mysqlq.tab.c"
     break;
 
-  case 34: /* expr: col_ref cmp_op literal  */
-#line 314 "mysqlq.y"
+  case 36: /* expr: col_ref cmp_op literal  */
+#line 311 "mysqlq.y"
         {
             /* Ερώτημα 2e: type compatibility */
             /* $1 = col type, $3 = literal type — ελέγχεται στο symtab */
         }
-#line 1425 "mysqlq.tab.c"
+#line 1423 "mysqlq.tab.c"
     break;
 
-  case 37: /* col_ref: IDENTIFIER  */
-#line 324 "mysqlq.y"
+  case 39: /* col_ref: IDENTIFIER  */
+#line 321 "mysqlq.y"
         {
             /* Απλό όνομα στήλης — ελέγχουμε στον τρέχοντα πίνακα */
             if (current_table && !column_exists(current_table, (yyvsp[0].sval))) {
@@ -1437,11 +1435,11 @@ yyreduce:
             }
             free((yyvsp[0].sval));
         }
-#line 1441 "mysqlq.tab.c"
+#line 1439 "mysqlq.tab.c"
     break;
 
-  case 38: /* col_ref: IDENTIFIER DOT IDENTIFIER  */
-#line 336 "mysqlq.y"
+  case 40: /* col_ref: IDENTIFIER DOT IDENTIFIER  */
+#line 333 "mysqlq.y"
         {
             char *tbl = resolve_table((yyvsp[-2].sval));
             if (tbl == NULL) {
@@ -1460,17 +1458,17 @@ yyreduce:
             }
             free((yyvsp[-2].sval)); free((yyvsp[0].sval));
         }
-#line 1464 "mysqlq.tab.c"
+#line 1462 "mysqlq.tab.c"
     break;
 
-  case 47: /* literal: STRING_LIT  */
-#line 363 "mysqlq.y"
+  case 49: /* literal: STRING_LIT  */
+#line 360 "mysqlq.y"
                  { free((yyvsp[0].sval)); }
-#line 1470 "mysqlq.tab.c"
+#line 1468 "mysqlq.tab.c"
     break;
 
-  case 56: /* col_name_item: IDENTIFIER  */
-#line 393 "mysqlq.y"
+  case 58: /* col_name_item: IDENTIFIER  */
+#line 390 "mysqlq.y"
         {
             if (current_table && !column_exists(current_table, (yyvsp[0].sval))) {
                 fprintf(stderr,
@@ -1481,11 +1479,11 @@ yyreduce:
             }
             free((yyvsp[0].sval));
         }
-#line 1485 "mysqlq.tab.c"
+#line 1483 "mysqlq.tab.c"
     break;
 
-  case 57: /* col_name_item: IDENTIFIER DOT IDENTIFIER  */
-#line 404 "mysqlq.y"
+  case 59: /* col_name_item: IDENTIFIER DOT IDENTIFIER  */
+#line 401 "mysqlq.y"
         {
             char *tbl = resolve_table((yyvsp[-2].sval));
             if (tbl == NULL) {
@@ -1504,11 +1502,11 @@ yyreduce:
             }
             free((yyvsp[-2].sval)); free((yyvsp[0].sval));
         }
-#line 1508 "mysqlq.tab.c"
+#line 1506 "mysqlq.tab.c"
     break;
 
-  case 59: /* opt_limit: LIMIT INT_LIT  */
-#line 429 "mysqlq.y"
+  case 61: /* opt_limit: LIMIT INT_LIT  */
+#line 426 "mysqlq.y"
         {
             if ((yyvsp[0].ival) <= 0) {
                 fprintf(stderr,
@@ -1518,11 +1516,11 @@ yyreduce:
                 exit(1);
             }
         }
-#line 1522 "mysqlq.tab.c"
+#line 1520 "mysqlq.tab.c"
     break;
 
 
-#line 1526 "mysqlq.tab.c"
+#line 1524 "mysqlq.tab.c"
 
       default: break;
     }
@@ -1715,7 +1713,7 @@ yyreturnlab:
   return yyresult;
 }
 
-#line 440 "mysqlq.y"
+#line 437 "mysqlq.y"
 
 
 /* ═══════════════════════════════════════════════════════════════════

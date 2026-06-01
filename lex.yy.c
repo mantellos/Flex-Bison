@@ -537,37 +537,27 @@ int yy_flex_debug = 0;
 char *yytext;
 #line 1 "mysqlq.l"
 #line 2 "mysqlq.l"
-/*
- * mysqlq.l - Flex Lexer για τη γλώσσα mySQLq
- *
- * Compile:
- *   flex mysqlq.l
- *   bison -d mysqlq.y
- *   gcc lex.yy.c mysqlq.tab.c -o myParser -lfl
- */
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include "mysqlq.tab.h"   /* παράγεται από το bison -d mysqlq.y */
+/* Μέσα στο %{ ... %} προσθεσε: */
 
 /* Για να κρατάμε τον αριθμό γραμμής στα μηνύματα λάθους */
 //int yylineno = 1;
 
-#line 557 "lex.yy.c"
+#line 549 "lex.yy.c"
 /* ─── Επιλογές ──────────────────────────────────────────────────── */
-/* δεν χρειαζόμαστε yywrap() */
-#line 27 "mysqlq.l"
+#line 18 "mysqlq.l"
  /* αυτόματη καταμέτρηση γραμμών */
 /* αποφυγή compiler warnings */
-/*%option noinput*/
 /* ─── Ορισμοί (ονοματισμένα patterns) ───────────────────────────── */
 /* Αναγνωριστικό: ξεκινά με γράμμα ή _, συνεχίζει με γράμμα/ψηφίο/_ */
 /* Ακέραιος (θετικός ή αρνητικός) */
 /* Πραγματικός: πρέπει να έχει δεκαδικά */
 /* String literal σε μονά εισαγωγικά – δεν επιτρέπουμε newline μέσα */
 /* Whitespace */
-#line 570 "lex.yy.c"
+#line 560 "lex.yy.c"
 
 #define INITIAL 0
 
@@ -782,10 +772,10 @@ YY_DECL
 		}
 
 	{
-#line 53 "mysqlq.l"
+#line 44 "mysqlq.l"
 
  /* Μονής γραμμής: -- μέχρι τέλος γραμμής */
-#line 788 "lex.yy.c"
+#line 778 "lex.yy.c"
 
 	while ( /*CONSTCOND*/1 )		/* loops until end-of-file is reached */
 		{
@@ -855,13 +845,13 @@ do_action:	/* This label is used only to access EOF actions. */
 case 1:
 /* rule 1 can match eol */
 YY_RULE_SETUP
-#line 55 "mysqlq.l"
+#line 46 "mysqlq.l"
 { /* αγνόησε - το yylineno ανεβαίνει αυτόματα */ }
 	YY_BREAK
 /* Αναγνωση Πολλών γραμμών: /* ... * / */
 case 2:
 YY_RULE_SETUP
-#line 58 "mysqlq.l"
+#line 49 "mysqlq.l"
 {
                             int c, prev = 0;
                             while ((c = input()) != EOF) {
@@ -883,98 +873,98 @@ YY_RULE_SETUP
   * ═══════════════════════════════════════════════════════════════ */
 case 3:
 YY_RULE_SETUP
-#line 78 "mysqlq.l"
-{ return SELECT;  }
+#line 69 "mysqlq.l"
+{  return SELECT;  }
 	YY_BREAK
 case 4:
 YY_RULE_SETUP
-#line 79 "mysqlq.l"
+#line 70 "mysqlq.l"
 { return FROM;    }
 	YY_BREAK
 case 5:
 YY_RULE_SETUP
-#line 80 "mysqlq.l"
+#line 71 "mysqlq.l"
 { return WHERE;   }
 	YY_BREAK
 case 6:
 YY_RULE_SETUP
-#line 81 "mysqlq.l"
+#line 72 "mysqlq.l"
 { return LIMIT;   }
 	YY_BREAK
 case 7:
 YY_RULE_SETUP
-#line 82 "mysqlq.l"
+#line 73 "mysqlq.l"
 { return GROUP;   }
 	YY_BREAK
 case 8:
 YY_RULE_SETUP
-#line 83 "mysqlq.l"
+#line 74 "mysqlq.l"
 { return ORDER;   }
 	YY_BREAK
 case 9:
 YY_RULE_SETUP
-#line 84 "mysqlq.l"
+#line 75 "mysqlq.l"
 { return BY;      }
 	YY_BREAK
 case 10:
 YY_RULE_SETUP
-#line 85 "mysqlq.l"
+#line 76 "mysqlq.l"
 { return IN;      }
 	YY_BREAK
 case 11:
 YY_RULE_SETUP
-#line 86 "mysqlq.l"
+#line 77 "mysqlq.l"
 { return AND;     }
 	YY_BREAK
 case 12:
 YY_RULE_SETUP
-#line 87 "mysqlq.l"
+#line 78 "mysqlq.l"
 { return OR;      }
 	YY_BREAK
 case 13:
 YY_RULE_SETUP
-#line 88 "mysqlq.l"
+#line 79 "mysqlq.l"
 { return NOT;     }
 	YY_BREAK
 case 14:
 YY_RULE_SETUP
-#line 89 "mysqlq.l"
+#line 80 "mysqlq.l"
 { return CREATE;  }
 	YY_BREAK
 case 15:
 YY_RULE_SETUP
-#line 90 "mysqlq.l"
+#line 81 "mysqlq.l"
 { return TABLE;   }
 	YY_BREAK
 case 16:
 YY_RULE_SETUP
-#line 91 "mysqlq.l"
+#line 82 "mysqlq.l"
 { return INT_TYPE;}
 	YY_BREAK
 case 17:
 YY_RULE_SETUP
-#line 92 "mysqlq.l"
+#line 83 "mysqlq.l"
 { return FLOAT_TYPE; }
 	YY_BREAK
 case 18:
 YY_RULE_SETUP
-#line 93 "mysqlq.l"
+#line 84 "mysqlq.l"
 { return VARCHAR; }
 	YY_BREAK
 /* Ερώτημα 3 – νέα keywords */
 case 19:
 YY_RULE_SETUP
-#line 96 "mysqlq.l"
+#line 87 "mysqlq.l"
 { return JOIN;    }
 	YY_BREAK
 case 20:
 YY_RULE_SETUP
-#line 97 "mysqlq.l"
+#line 88 "mysqlq.l"
 { return ON;      }
 	YY_BREAK
 case 21:
 YY_RULE_SETUP
-#line 98 "mysqlq.l"
+#line 89 "mysqlq.l"
 { return AS;      }
 	YY_BREAK
 /* ═══════════════════════════════════════════════════════════════
@@ -983,7 +973,7 @@ YY_RULE_SETUP
 /* Float πρέπει να ελεγχθεί ΠΡΙΝ τον Integer για να μην "κλέψει" ο integer τα ψηφία */
 case 22:
 YY_RULE_SETUP
-#line 105 "mysqlq.l"
+#line 96 "mysqlq.l"
 {
                 yylval.dval = atof(yytext);
                 return FLOAT_LIT;
@@ -991,7 +981,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 23:
 YY_RULE_SETUP
-#line 110 "mysqlq.l"
+#line 101 "mysqlq.l"
 {
                 yylval.ival = atoi(yytext);
                 return INT_LIT;
@@ -999,7 +989,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 24:
 YY_RULE_SETUP
-#line 115 "mysqlq.l"
+#line 106 "mysqlq.l"
 {
                 /* Αποθηκεύουμε χωρίς τα μονά εισαγωγικά */
                 yylval.sval = strndup(yytext + 1, yyleng - 2);
@@ -1010,7 +1000,7 @@ YY_RULE_SETUP
 case 25:
 /* rule 25 can match eol */
 YY_RULE_SETUP
-#line 122 "mysqlq.l"
+#line 113 "mysqlq.l"
 {
                 fprintf(stderr,
                     "Λεκτικό σφάλμα γραμμής %d: Ανοιχτό string literal\n",
@@ -1019,12 +1009,10 @@ YY_RULE_SETUP
             }
 	YY_BREAK
 /* ═══════════════════════════════════════════════════════════════
-  * ΑΝΑΓΝΩΡΙΣΤΙΚΑ
-  * (μετά τα keywords για να μην τα "κλέψουν")
-  * ═══════════════════════════════════════════════════════════════ */
+  * ΑΝΑΓΝΩΡΙΣΤΙΚΑ*/
 case 26:
 YY_RULE_SETUP
-#line 134 "mysqlq.l"
+#line 123 "mysqlq.l"
 {
                 yylval.sval = strdup(yytext);
                 return IDENTIFIER;
@@ -1035,32 +1023,32 @@ YY_RULE_SETUP
   * ═══════════════════════════════════════════════════════════════ */
 case 27:
 YY_RULE_SETUP
-#line 143 "mysqlq.l"
+#line 132 "mysqlq.l"
 { return NEQ; }
 	YY_BREAK
 case 28:
 YY_RULE_SETUP
-#line 144 "mysqlq.l"
+#line 133 "mysqlq.l"
 { return GEQ; }
 	YY_BREAK
 case 29:
 YY_RULE_SETUP
-#line 145 "mysqlq.l"
+#line 134 "mysqlq.l"
 { return LEQ; }
 	YY_BREAK
 case 30:
 YY_RULE_SETUP
-#line 146 "mysqlq.l"
+#line 135 "mysqlq.l"
 { return GT;  }
 	YY_BREAK
 case 31:
 YY_RULE_SETUP
-#line 147 "mysqlq.l"
+#line 136 "mysqlq.l"
 { return LT;  }
 	YY_BREAK
 case 32:
 YY_RULE_SETUP
-#line 148 "mysqlq.l"
+#line 137 "mysqlq.l"
 { return EQ;  }
 	YY_BREAK
 /* ═══════════════════════════════════════════════════════════════
@@ -1068,32 +1056,32 @@ YY_RULE_SETUP
   * ═══════════════════════════════════════════════════════════════ */
 case 33:
 YY_RULE_SETUP
-#line 154 "mysqlq.l"
+#line 143 "mysqlq.l"
 { return LPAREN; }
 	YY_BREAK
 case 34:
 YY_RULE_SETUP
-#line 155 "mysqlq.l"
+#line 144 "mysqlq.l"
 { return RPAREN; }
 	YY_BREAK
 case 35:
 YY_RULE_SETUP
-#line 156 "mysqlq.l"
+#line 145 "mysqlq.l"
 { return COMMA;  }
 	YY_BREAK
 case 36:
 YY_RULE_SETUP
-#line 157 "mysqlq.l"
+#line 146 "mysqlq.l"
 { return SEMI;   }
 	YY_BREAK
 case 37:
 YY_RULE_SETUP
-#line 158 "mysqlq.l"
+#line 147 "mysqlq.l"
 { return STAR;   }
 	YY_BREAK
 case 38:
 YY_RULE_SETUP
-#line 159 "mysqlq.l"
+#line 148 "mysqlq.l"
 { return DOT;    }
 	YY_BREAK
 /* ═══════════════════════════════════════════════════════════════
@@ -1101,13 +1089,13 @@ YY_RULE_SETUP
   * ═══════════════════════════════════════════════════════════════ */
 case 39:
 YY_RULE_SETUP
-#line 165 "mysqlq.l"
+#line 154 "mysqlq.l"
 { /* αγνόησε */ }
 	YY_BREAK
 case 40:
 /* rule 40 can match eol */
 YY_RULE_SETUP
-#line 166 "mysqlq.l"
+#line 155 "mysqlq.l"
 { /* yylineno ανεβαίνει αυτόματα λόγω %option yylineno */ }
 	YY_BREAK
 /* ═══════════════════════════════════════════════════════════════
@@ -1115,7 +1103,7 @@ YY_RULE_SETUP
   * ═══════════════════════════════════════════════════════════════ */
 case 41:
 YY_RULE_SETUP
-#line 172 "mysqlq.l"
+#line 161 "mysqlq.l"
 {
                 fprintf(stderr,
                     "Λεκτικό σφάλμα γραμμής %d: Άγνωστος χαρακτήρας '%s'\n",
@@ -1125,10 +1113,10 @@ YY_RULE_SETUP
 	YY_BREAK
 case 42:
 YY_RULE_SETUP
-#line 179 "mysqlq.l"
+#line 168 "mysqlq.l"
 ECHO;
 	YY_BREAK
-#line 1131 "lex.yy.c"
+#line 1119 "lex.yy.c"
 case YY_STATE_EOF(INITIAL):
 	yyterminate();
 
@@ -2104,30 +2092,7 @@ void yyfree (void * ptr )
 
 #define YYTABLES_NAME "yytables"
 
-#line 179 "mysqlq.l"
+#line 168 "mysqlq.l"
 
 
-/*
- * ─── Σημείωση για integration με Bison ─────────────────────────────────────
- *
- * Στο αρχείο mysqlq.tab.h (από το bison -d mysqlq.y) πρέπει να υπάρχουν
- * τα παρακάτω tokens ορισμένα με %token:
- *
- *   %token SELECT FROM WHERE LIMIT GROUP ORDER BY IN AND OR NOT
- *   %token CREATE TABLE INT_TYPE FLOAT_TYPE VARCHAR
- *   %token JOIN ON AS
- *   %token IDENTIFIER STRING_LIT
- *   %token <ival> INT_LIT
- *   %token <dval> FLOAT_LIT
- *   %token NEQ GEQ LEQ GT LT EQ
- *   %token LPAREN RPAREN COMMA SEMI STAR DOT
- *
- * Και το %union:
- *   %union {
- *       int    ival;
- *       double dval;
- *       char  *sval;
- *   }
- * ──────────────────────────────────────────────────────────────────────────
- */
 

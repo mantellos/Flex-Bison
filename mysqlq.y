@@ -164,28 +164,11 @@ qualified_col_list
 qualified_col
     : IDENTIFIER
         {
-            /* Ερώτημα 2d: ελέγξουμε μετά το FROM (lazy check μέσω symtab) */
-            /* Εδώ αποθηκεύουμε προσωρινά και ελέγχουμε αν χρειαστεί */
-            free($1);
+            free($1);  /* χωρίς έλεγχο εδώ */
         }
     | IDENTIFIER DOT IDENTIFIER
         {
-            /* table.column ή alias.column */
-            char *tbl = resolve_table($1);
-            if (tbl == NULL) {
-                fprintf(stderr,
-                    "Σημασιολογικό σφάλμα γραμμής %d: "
-                    "Άγνωστο όνομα πίνακα/alias '%s'\n",
-                    yylineno, $1);
-                exit(1);
-            }
-            if (!column_exists(tbl, $3)) {
-                fprintf(stderr,
-                    "Σημασιολογικό σφάλμα γραμμής %d: "
-                    "Η στήλη '%s' δεν υπάρχει στον πίνακα '%s'\n",
-                    yylineno, $3, tbl);
-                exit(1);
-            }
+            /* ΔΕΝ ελέγχουμε εδώ - το FROM δεν έχει εκτελεστεί ακόμα */
             free($1); free($3);
         }
     ;
@@ -236,37 +219,45 @@ join_clauses
     ;
 
 join_clause
-    : JOIN IDENTIFIER ON join_col EQ join_col
+    : JOIN join_table_decl ON join_col EQ join_col
+    | JOIN join_table_decl_alias ON join_col EQ join_col
+    ;
+
+join_table_decl
+    : IDENTIFIER
         {
-            if (!table_exists($2)) {
+            if (!table_exists($1)) {
                 fprintf(stderr,
                     "Σημασιολογικό σφάλμα γραμμής %d: "
                     "Ο πίνακας '%s' δεν έχει οριστεί με CREATE\n",
-                    yylineno, $2);
+                    yylineno, $1);
                 exit(1);
             }
             if (join_count < MAX_JOINS) {
-                join_tables[join_count]  = strdup($2);
+                join_tables[join_count]  = strdup($1);
                 join_aliases[join_count] = NULL;
                 join_count++;
             }
-            free($2);
+            free($1);
         }
-    | JOIN IDENTIFIER AS IDENTIFIER ON join_col EQ join_col
+    ;
+
+join_table_decl_alias
+    : IDENTIFIER AS IDENTIFIER
         {
-            if (!table_exists($2)) {
+            if (!table_exists($1)) {
                 fprintf(stderr,
                     "Σημασιολογικό σφάλμα γραμμής %d: "
                     "Ο πίνακας '%s' δεν έχει οριστεί με CREATE\n",
-                    yylineno, $2);
+                    yylineno, $1);
                 exit(1);
             }
             if (join_count < MAX_JOINS) {
-                join_tables[join_count]  = strdup($2);
-                join_aliases[join_count] = strdup($4);
+                join_tables[join_count]  = strdup($1);
+                join_aliases[join_count] = strdup($3);
                 join_count++;
             }
-            free($2); free($4);
+            free($1); free($3);
         }
     ;
 
@@ -274,19 +265,26 @@ join_clause
 join_col
     : IDENTIFIER DOT IDENTIFIER
         {
-            char *tbl = resolve_table($1);
+            char *tbl = NULL;
+            
+            /* Ψάξε πρώτα στα aliases */
+            for (int i = 0; i < join_count; i++) {
+                if (join_aliases[i] && strcmp(join_aliases[i], $1) == 0) {
+                    tbl = join_tables[i];
+                    break;
+                }
+            }
+            
+            /* Αν δεν βρέθηκε alias, ψάξε σαν πραγματικό όνομα */
+            if (tbl == NULL && table_exists($1)) {
+                tbl = $1;
+            }
+            
             if (tbl == NULL) {
-                fprintf(stderr,
-                    "Σημασιολογικό σφάλμα γραμμής %d: "
-                    "Άγνωστο όνομα πίνακα/alias '%s' στο JOIN\n",
-                    yylineno, $1);
+                
                 exit(1);
             }
             if (!column_exists(tbl, $3)) {
-                fprintf(stderr,
-                    "Σημασιολογικό σφάλμα γραμμής %d: "
-                    "Η στήλη '%s' δεν υπάρχει στον πίνακα '%s'\n",
-                    yylineno, $3, tbl);
                 exit(1);
             }
             free($1); free($3);
